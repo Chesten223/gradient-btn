@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradient Button Generator — Free CSS Gradient Button Maker</title>
+<meta name="description" content="Free online gradient button CSS generator. Create beautiful gradient buttons with hover effects, copy HTML/CSS, Tailwind, or React code instantly.">
+<meta property="og:title" content="Gradient Button Generator — Free CSS Gradient Button Maker">
+<meta property="og:description" content="Create stunning gradient buttons with live preview. Export as HTML+CSS, Tailwind, or React components.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gradient-btn.pages.dev">
+<meta property="og:image" content="https://gradient-btn.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gradient-btn.pages.dev">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Gradient Button Generator",
+  "url":"https://gradient-btn.pages.dev",
+  "description":"Free online CSS gradient button maker with live preview, presets, and multi-format code export.",
+  "applicationCategory":"DesignApplication",
+  "operatingSystem":"All",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "browserRequirements":"Requires JavaScript"
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--radius:8px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:1.4rem;font-weight:700}
+header nav{display:flex;gap:16px;font-size:.9rem}
+header nav a{color:var(--muted)}
+header nav a:hover{color:var(--text)}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+@media(max-width:800px){.main-grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.panel h2{font-size:1.05rem;margin-bottom:16px;color:var(--text);font-weight:600}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:500}
+.form-group input[type=text],.form-group input[type=number],.form-group select{width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.85rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+.form-group input[type=color]{width:40px;height:34px;padding:2px;background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.inline{display:flex;gap:10px;align-items:flex-end}
+.inline .form-group{flex:1}
+.section-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:18px 0 10px;font-weight:600}
+.preview-area{display:flex;align-items:center;justify-content:center;min-height:260px;background:repeating-conic-gradient(#1a1f27 0% 25%,#0d1117 0% 50%) 0 0/20px 20px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:16px;position:relative}
+.preview-area .hover-hint{position:absolute;bottom:8px;font-size:.7rem;color:var(--muted);opacity:.7}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset-btn{padding:6px 14px;border:none;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;color:#fff;transition:transform .15s,box-shadow .15s}
+.preset-btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.code-output{margin-bottom:40px}
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:0}
+.tab{padding:10px 20px;cursor:pointer;font-size:.85rem;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tab.active{color:var(--text);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--text)}
+.code-box{background:#0d1117;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:16px;position:relative}
+.code-box pre{font-family:'SF Mono',Monaco,Consolas,'Courier New',monospace;font-size:.8rem;overflow-x:auto;white-space:pre-wrap;word-break:break-all;color:#c9d1d9;line-height:1.5}
+.copy-btn{position:absolute;top:8px;right:8px;padding:5px 12px;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:.75rem;cursor:pointer;transition:color .2s,border-color .2s}
+.copy-btn:hover{color:var(--text);border-color:var(--accent)}
+.copy-btn.copied{color:#3fb950;border-color:#3fb950}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:48px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.feature-card h3{font-size:1rem;margin-bottom:8px}
+.feature-card p{font-size:.85rem;color:var(--muted)}
+.faq{margin-bottom:48px}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 20px;cursor:pointer;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;background:var(--surface)}
+.faq-q::after{content:'+';font-size:1.2rem;color:var(--muted)}
+.faq-q.open::after{content:'−'}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;font-size:.85rem;color:var(--muted);transition:padding .3s,max-height .3s}
+.faq-a.open{padding:0 20px 16px;max-height:200px}
+.email-widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:48px}
+.email-widget h3{margin-bottom:8px}
+.email-widget p{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.email-form{display:flex;gap:8px;max-width:400px;margin:0 auto}
+.email-form input{flex:1;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.85rem;outline:none}
+.email-form input:focus{border-color:var(--accent)}
+.email-form button{padding:10px 20px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:.85rem}
+.cross-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:40px}
+.cross-links a{display:block;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;font-weight:500}
+.cross-links a:hover{border-color:var(--accent)}
+footer{text-align:center;padding:24px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Gradient Button Generator</h1>
+<nav>
+<a href="#generator">Generator</a>
+<a href="#features">Features</a>
+<a href="#faq">FAQ</a>
+</nav>
+</header>
+
+<div class="main-grid" id="generator">
+<div>
+<div class="panel">
+<h2>Gradient Controls</h2>
+<div class="inline">
+<div class="form-group"><label>Color 1</label><input type="color" id="c1" value="#ff6b6b"></div>
+<div class="form-group"><label>Color 2</label><input type="color" id="c2" value="#feca57"></div>
+</div>
+<div class="inline">
+<div class="form-group"><label>Angle</label><input type="number" id="angle" value="135" min="0" max="360"></div>
+<div class="form-group"><label>Type</label><select id="gtype"><option value="linear">Linear</option><option value="radial">Radial</option><option value="conic">Conic</option></select></div>
+</div>
+<div class="section-label">Presets</div>
+<div class="presets" id="presets"></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<h2>Button Controls</h2>
+<div class="form-group"><label>Text</label><input type="text" id="btext" value="Click Me"></div>
+<div class="inline">
+<div class="form-group"><label>Padding</label><input type="text" id="bpad" value="12px 32px"></div>
+<div class="form-group"><label>Border Radius</label><input type="text" id="brad" value="8px"></div>
+</div>
+<div class="inline">
+<div class="form-group"><label>Font Size</label><input type="text" id="bfs" value="16px"></div>
+<div class="form-group"><label>Font Weight</label><select id="bfw"><option>400</option><option>500</option><option selected>600</option><option>700</option><option>800</option><option>900</option></select></div>
+</div>
+<div class="inline">
+<div class="form-group"><label>Text Color</label><input type="color" id="btc" value="#ffffff"></div>
+<div class="form-group"><label>Border</label><input type="text" id="bbord" value="none"></div>
+</div>
+<div class="form-group"><label>Box Shadow</label><input type="text" id="bshad" value="0 4px 15px rgba(0,0,0,0.2)"></div>
+<div class="section-label">Hover Effects</div>
+<div class="inline">
+<div class="form-group"><label>Gradient Shift (deg)</label><input type="number" id="hshift" value="15" min="-360" max="360"></div>
+<div class="form-group"><label>Scale</label><input type="text" id="hscale" value="1.05"></div>
+</div>
+<div class="form-group"><label>Hover Shadow</label><input type="text" id="hshad" value="0 6px 20px rgba(0,0,0,0.35)"></div>
+</div>
+</div>
+<div>
+<div class="panel">
+<h2>Live Preview</h2>
+<div class="preview-area" id="preview-area">
+<button id="preview-btn">Click Me</button>
+<div class="hover-hint">Hover to see animation</div>
+</div>
+</div>
+<div class="code-output">
+<div class="tabs">
+<div class="tab active" data-tab="html">HTML + CSS</div>
+<div class="tab" data-tab="tailwind">Tailwind</div>
+<div class="tab" data-tab="react">React</div>
+</div>
+<div class="code-box">
+<button class="copy-btn" onclick="copyCode()">Copy</button>
+<pre id="code-output"></pre>
+</div>
+</div>
+</div>
+</div>
+
+<section id="features">
+<h2 style="font-size:1.3rem;margin-bottom:20px;text-align:center">Why Use Our Gradient Button Generator?</h2>
+<div class="features">
+<div class="feature-card">
+<h3>Live Preview</h3>
+<p>See your gradient button update in real-time as you adjust colors, angles, and styles. What you see is exactly what you get.</p>
+</div>
+<div class="feature-card">
+<h3>15 Designer Presets</h3>
+<p>Jump-start with hand-crafted presets like Sunset, Ocean, and Neon. One click to apply professional gradient combinations.</p>
+</div>
+<div class="feature-card">
+<h3>Multi-Format Export</h3>
+<p>Copy your button as vanilla HTML+CSS, Tailwind utility classes, or a ready-to-use React component. No manual conversion needed.</p>
+</div>
+<div class="feature-card">
+<h3>Hover Animations</h3>
+<p>Add polished hover effects with gradient shift, scale transform, and shadow transitions — all generated automatically.</p>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<h2 style="font-size:1.3rem;margin-bottom:20px;text-align:center">Frequently Asked Questions</h2>
+<div class="faq">
+<div class="faq-item">
+<div class="faq-q">How do I add a gradient button to my website?</div>
+<div class="faq-a">Design your button using the generator, then click "Copy" on the HTML + CSS tab. Paste the CSS into your stylesheet and the HTML into your page. The button works with any website framework.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I use the generated buttons in React or Next.js?</div>
+<div class="faq-a">Yes! Switch to the "React" tab and copy the component code. It uses inline styles with a useState hook for hover effects. Drop it directly into your React or Next.js project.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What gradient types are supported?</div>
+<div class="faq-a">The generator supports three CSS gradient types: linear-gradient (directional blend), radial-gradient (circular blend from center), and conic-gradient (rotational color sweep). Each type works with any two colors and custom angle.</div>
+</div>
+</div>
+</section>
+
+<div class="email-widget">
+<h3>Get New CSS Tools in Your Inbox</h3>
+<p>Subscribe for weekly CSS generators, code snippets, and front-end resources.</p>
+<form class="email-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed!';this.querySelector('input').value=''">
+<input type="email" placeholder="you@example.com" required>
+<button type="submit">Subscribe</button>
+</form>
+</div>
+
+<div class="cross-links">
+<a href="https://cssgradient.io" target="_blank" rel="noopener">CSS Gradient Generator →</a>
+<a href="https://neumorphism.io" target="_blank" rel="noopener">Neumorphism Maker →</a>
+<a href="https://buttons.app" target="_blank" rel="noopener">Button Designer →</a>
+</div>
+
+<footer>© 2024 Gradient Button Generator. Free CSS tool. No signup required.</footer>
+</div>
+
+<script>
+const presets=[
+{name:'Sunset',c1:'#ff6b6b',c2:'#feca57',angle:135},
+{name:'Ocean',c1:'#667eea',c2:'#764ba2',angle:135},
+{name:'Forest',c1:'#11998e',c2:'#38ef7d',angle:135},
+{name:'Fire',c1:'#f12711',c2:'#f5af19',angle:135},
+{name:'Purple Rain',c1:'#6a11cb',c2:'#2575fc',angle:135},
+{name:'Neon',c1:'#00f260',c2:'#0575e6',angle:135},
+{name:'Candy',c1:'#fc5c7d',c2:'#6a82fb',angle:135},
+{name:'Gold',c1:'#f7971e',c2:'#ffd200',angle:135},
+{name:'Arctic',c1:'#2193b0',c2:'#6dd5ed',angle:135},
+{name:'Rainbow',c1:'#ff0844',c2:'#ffb199',angle:90},
+{name:'Mint',c1:'#00b09b',c2:'#96c93d',angle:135},
+{name:'Rose',c1:'#ee9ca7',c2:'#ffdde1',angle:135},
+{name:'Midnight',c1:'#232526',c2:'#414345',angle:135},
+{name:'Peach',c1:'#ffecd2',c2:'#fcb69f',angle:135},
+{name:'Electric',c1:'#7f00ff',c2:'#e100ff',angle:135}
+];
+
+const presetsEl=document.getElementById('presets');
+presets.forEach(p=>{
+const b=document.createElement('button');
+b.className='preset-btn';
+b.textContent=p.name;
+b.style.background=`linear-gradient(135deg,${p.c1},${p.c2})`;
+b.onclick=()=>{document.getElementById('c1').value=p.c1;document.getElementById('c2').value=p.c2;document.getElementById('angle').value=p.angle;document.getElementById('gtype').value='linear';update()};
+presetsEl.appendChild(b);
+});
+
+const ids=['c1','c2','angle','gtype','btext','bpad','brad','bfs','bfw','btc','bbord','bshad','hshift','hscale','hshad'];
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener(el.tagName==='SELECT'?'change':'input',update)});
+
+function getGrad(c1,c2,angle,type){
+if(type==='radial')return`radial-gradient(circle, ${c1}, ${c2})`;
+if(type==='conic')return`conic-gradient(from ${angle}deg, ${c1}, ${c2})`;
+return`linear-gradient(${angle}deg, ${c1}, ${c2})`;
+}
+function getGradHover(c1,c2,angle,type,shift){
+const a=(parseInt(angle)+parseInt(shift))%360;
+return getGrad(c1,c2,a<0?a+360:a,type);
+}
+
+let activeTab='html';
+document.querySelectorAll('.tab').forEach(t=>{
+t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');activeTab=t.dataset.tab;update()};
+});
+
+function update(){
+const c1=document.getElementById('c1').value;
+const c2=document.getElementById('c2').value;
+const angle=document.getElementById('angle').value;
+const type=document.getElementById('gtype').value;
+const text=document.getElementById('btext').value||'Click Me';
+const pad=document.getElementById('bpad').value;
+const rad=document.getElementById('brad').value;
+const fs=document.getElementById('bfs').value;
+const fw=document.getElementById('bfw').value;
+const tc=document.getElementById('btc').value;
+const bord=document.getElementById('bbord').value;
+const shad=document.getElementById('bshad').value;
+const hshift=document.getElementById('hshift').value;
+const hscale=document.getElementById('hscale').value;
+const hshad=document.getElementById('hshad').value;
+
+const grad=getGrad(c1,c2,angle,type);
+const gradH=getGradHover(c1,c2,angle,type,hshift);
+
+const btn=document.getElementById('preview-btn');
+btn.textContent=text;
+btn.style.cssText=`padding:${pad};border-radius:${rad};font-size:${fs};font-weight:${fw};color:${tc};border:${bord};background:${grad};box-shadow:${shad};cursor:pointer;transition:all .3s ease;outline:none;`;
+btn.onmouseenter=()=>{btn.style.background=gradH;btn.style.transform=`scale(${hscale})`;btn.style.boxShadow=hshad};
+btn.onmouseleave=()=>{btn.style.background=grad;btn.style.transform='scale(1)';btn.style.boxShadow=shad};
+
+const out=document.getElementById('code-output');
+if(activeTab==='html'){
+out.textContent=`<style>
+.gradient-btn {
+  padding: ${pad};
+  border-radius: ${rad};
+  font-size: ${fs};
+  font-weight: ${fw};
+  color: ${tc};
+  border: ${bord};
+  background: ${grad};
+  box-shadow: ${shad};
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.gradient-btn:hover {
+  background: ${gradH};
+  transform: scale(${hscale});
+  box-shadow: ${hshad};
+}
+</style>
+
+<button class="gradient-btn">${text}</button>`;
+}else if(activeTab==='tailwind'){
+out.textContent=`<!-- Add to tailwind.config.js theme.extend.boxShadow -->
+<!-- "btn-shadow": "${shad}", "btn-shadow-hover": "${hshad}" -->
+
+<button
+  className="px-[${pad.split(/\s+/)[1]||pad}] py-[${pad.split(/\s+/)[0]||pad}] rounded-[${rad}] text-[${fs}] font-[${fw}] text-[${tc}] border-[${bord}] shadow-btn-shadow hover:shadow-btn-shadow-hover hover:scale-[${hscale}] transition-all duration-300"
+  style={{ background: "${grad}" }}
+  onMouseEnter={e => e.target.style.background = "${gradH}"}
+  onMouseLeave={e => { e.target.style.background = "${grad}"; e.target.style.transform = "scale(1)" }}
+>
+  ${text}
+</button>`;
+}else{
+out.textContent=`import { useState } from 'react';
+
+export default function GradientButton() {
+  const [hovered, setHovered] = useState(false);
+
+  const baseStyle = {
+    padding: '${pad}',
+    borderRadius: '${rad}',
+    fontSize: '${fs}',
+    fontWeight: '${fw}',
+    color: '${tc}',
+    border: '${bord}',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+    outline: 'none',
+    background: hovered ? '${gradH}' : '${grad}',
+    transform: hovered ? 'scale(${hscale})' : 'scale(1)',
+    boxShadow: hovered ? '${hshad}' : '${shad}',
+  };
+
+  return (
+    <button
+      style={baseStyle}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      ${text}
+    </button>
+  );
+}`;
+}
+}
+
+function copyCode(){
+const text=document.getElementById('code-output').textContent;
+navigator.clipboard.writeText(text).then(()=>{
+const btn=document.querySelector('.copy-btn');
+btn.textContent='Copied!';btn.classList.add('copied');
+setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},2000);
+});
+}
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+q.onclick=()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('open')};
+});
+
+update();
+</script>
+</body>
+</html>
